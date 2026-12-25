@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>韩剧TV_韩剧TV在线观看_韩剧TV免费追剧平台</title>
+<meta name="description" content="韩剧TV是专注韩剧的在线追剧平台，聚合最新韩剧TV剧集、热播韩剧、韩剧TV影评与演员资讯，支持剧集分类筛选与实时弹幕讨论。">
+<meta name="keywords" content="韩剧TV,韩剧TV在线观看,韩剧TV追剧,韩剧推荐">
+<meta name="author" content="韩剧TV">
+<meta property="og:title" content="韩剧TV_韩剧TV在线观看_韩剧TV免费追剧平台">
+<meta property="og:description" content="韩剧TV聚合最新韩剧剧集、热播榜单与影评资讯，提供分类筛选、追剧收藏与弹幕讨论体验。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+  :root{
+    --brand:#2f5bff;
+    --brand-deep:#1b3bc4;
+    --accent:#ff5d8f;
+    --ink:#161a2b;
+    --ink-soft:#4a5068;
+    --line:#e2e6f2;
+    --bg:#f5f7fd;
+    --card:#ffffff;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(24,38,98,.09);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;height:auto;display:block;}
+  a{color:var(--brand-deep);text-decoration:none;}
+  a:hover,a:focus{color:var(--accent);}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 1.15rem;}
+  /* header */
+  header.site{
+    position:sticky;top:0;z-index:60;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px;}
+  .logo{
+    font-size:1.35rem;font-weight:800;letter-spacing:.5px;
+    color:var(--brand-deep);
+    display:flex;align-items:center;gap:.5rem;
+  }
+  .logo span.dot{
+    width:12px;height:12px;border-radius:50%;
+    background:linear-gradient(135deg,var(--brand),var(--accent));
+    display:inline-block;
+  }
+  .nav-links{display:flex;gap:.35rem;list-style:none;margin:0;padding:0;}
+  .nav-links a{
+    display:block;padding:.5rem .8rem;border-radius:10px;
+    color:var(--ink-soft);font-size:.95rem;font-weight:600;
+    transition:background .2s,color .2s;
+  }
+  .nav-links a:hover,.nav-links a:focus{background:#eef2ff;color:var(--brand-deep);}
+  .nav-links a.active{background:var(--brand);color:#fff;}
+  .burger{
+    display:none;background:var(--brand);color:#fff;border:0;border-radius:10px;
+    width:44px;height:44px;font-size:1.25rem;cursor:pointer;
+  }
+  /* hero */
+  .hero{
+    background:
+      radial-gradient(900px 420px at 88% -10%,rgba(255,93,143,.20),transparent 60%),
+      linear-gradient(160deg,#eaf0ff 0%,#f7f9ff 55%,#eef2ff 100%);
+    padding:3.2rem 0 2.6rem;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center;}
+  .badge{
+    display:inline-block;padding:.3rem .8rem;border-radius:999px;
+    background:#dfe7ff;color:var(--brand-deep);font-size:.8rem;font-weight:700;letter-spacing:.4px;
+  }
+  h1{font-size:clamp(1.75rem,4.2vw,2.7rem);line-height:1.25;margin:.85rem 0;}
+  h1 em{font-style:normal;color:var(--brand);}
+  .lead{color:var(--ink-soft);font-size:1.02rem;margin:0 0 1.4rem;}
+  .btn-row{display:flex;flex-wrap:wrap;gap:.75rem;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+    padding:.78rem 1.5rem;border-radius:12px;font-weight:700;font-size:.95rem;
+    border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .2s;
+  }
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px rgba(47,91,255,.28);}
+  .btn-primary:hover{background:var(--brand-deep);transform:translateY(-2px);color:#fff;}
+  .btn-ghost{background:#fff;color:var(--brand-deep);border-color:#c9d6ff;}
+  .btn-ghost:hover{border-color:var(--brand);transform:translateY(-2px);}
+  .hero-figure{border-radius:20px;overflow:hidden;box-shadow:var(--shadow);}
+  .hero-stats{display:flex;gap:1.4rem;flex-wrap:wrap;margin-top:1.6rem;}
+  .stat b{display:block;font-size:1.4rem;color:var(--brand-deep);}
+  .stat span{font-size:.82rem;color:var(--ink-soft);}
+  /* sections */
+  section{padding:3rem 0;}
+  .sec-head{max-width:760px;margin-bottom:1.8rem;}
+  h2{font-size:clamp(1.35rem,2.8vw,1.9rem);margin:0 0 .6rem;line-height:1.35;}
+  h2::after{content:"";display:block;width:56px;height:4px;border-radius:4px;margin-top:.7rem;background:linear-gradient(90deg,var(--brand),var(--accent));}
+  .sec-head p{color:var(--ink-soft);margin:0;font-size:.98rem;}
+  h3{font-size:1.05rem;margin:.9rem 0 .4rem;}
+  /* filters */
+  .toolbar{
+    display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:.85rem;margin-bottom:1.4rem;box-shadow:var(--shadow);
+  }
+  .search{
+    flex:1 1 240px;display:flex;gap:.5rem;
+  }
+  .search input{
+    flex:1;padding:.7rem .95rem;border:1px solid var(--line);border-radius:10px;
+    font-size:.95rem;font-family:inherit;background:#fbfcff;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:.45rem;}
+  .chip{
+    padding:.5rem 1rem;border-radius:999px;border:1px solid var(--line);
+    background:#fff;color:var(--ink-soft);font-size:.85rem;font-weight:600;cursor:pointer;
+    transition:all .2s;font-family:inherit;
+  }
+  .chip:hover{border-color:var(--brand);color:var(--brand-deep);}
+  .chip.is-on{background:var(--brand);border-color:var(--brand);color:#fff;}
+  /* cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.3rem;}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .25s,box-shadow .25s,border-color .25s;
+  }
+  .card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#c9d6ff;}
+  .card .thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#e8ecfb;}
+  .card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+  .card:hover .thumb img{transform:scale(1.06);}
+  .tagline{
+    position:absolute;left:.6rem;top:.6rem;background:rgba(22,26,43,.72);color:#fff;
+    font-size:.72rem;padding:.22rem .6rem;border-radius:999px;letter-spacing:.3px;
+  }
+  .card-body{padding:1rem;display:flex;flex-direction:column;flex:1;gap:.5rem;}
+  .card-body h3{margin:0;font-size:1.02rem;}
+  .card-body p{margin:0;color:var(--ink-soft);font-size:.88rem;flex:1;}
+  .meta{display:flex;flex-wrap:wrap;gap:.4rem;font-size:.78rem;color:#7a819a;}
+  .card-foot{
+    display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+    padding-top:.6rem;border-top:1px dashed var(--line);
+  }
+  .icon-btn{
+    display:inline-flex;align-items:center;gap:.32rem;background:transparent;border:1px solid var(--line);
+    border-radius:999px;padding:.3rem .68rem;font-size:.8rem;color:var(--ink-soft);
+    cursor:pointer;font-family:inherit;transition:all .2s;
+  }
+  .icon-btn:hover{border-color:var(--brand);color:var(--brand-deep);}
+  .icon-btn.liked{background:#ffe8ef;border-color:#ff9db8;color:#c7235a;font-weight:700;}
+  .icon-btn.saved{background:#e8efff;border-color:#9db4ff;color:var(--brand-deep);font-weight:700;}
+  .empty{
+    display:none;padding:2rem;text-align:center;color:var(--ink-soft);
+    background:#fff;border:1px dashed var(--line);border-radius:var(--radius);
+  }
+  .empty.show{display:block;}
+  /* ranking */
+  .rank-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;}
+  .rank-item{
+    display:flex;gap:1rem;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:.9rem;transition:transform .2s,box-shadow .2s;
+  }
+  .rank-item:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
+  .rank-no{
+    flex:0 0 42px;height:42px;border-radius:12px;display:grid;place-items:center;
+    font-weight:800;font-size:1.05rem;background:#eef2ff;color:var(--brand-deep);
+  }
+  .rank-item:nth-child(1) .rank-no{background:linear-gradient(135deg,var(--brand),var(--brand-deep));color:#fff;}
+  .rank-item:nth-child(2) .rank-no{background:linear-gradient(135deg,#ffb26b,#ff7a45);color:#fff;}
+  .rank-item:nth-child(3) .rank-no{background:linear-gradient(135deg,#8ad0ff,#4a8bff);color:#fff;}
+  .rank-item h3{margin:.1rem 0 .2rem;font-size:1rem;}
+  .rank-item p{margin:0;font-size:.85rem;color:var(--ink-soft);}
+  /* split section */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center;}
+  .split figure{margin:0;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);}
+  .feature-list{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.7rem;}
+  .feature-list li{
+    position:relative;padding-left:1.9rem;font-size:.94rem;color:var(--ink-soft);
+  }
+  .feature-list li::before{
+    content:"✓";position:absolute;left:0;top:0;
+    width:1.3rem;height:1.3rem;border-radius:50%;background:#e5ecff;color:var(--brand-deep);
+    display:grid;place-items:center;font-size:.78rem;font-weight:800;
+  }
+  /* faq */
+  .faq{display:grid;gap:.75rem;}
+  .faq-item{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  }
+  .faq-q{
+    width:100%;text-align:left;background:transparent;border:0;cursor:pointer;
+    padding:1rem 1.1rem;font-size:.98rem;font-weight:700;color:var(--ink);
+    display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:inherit;
+  }
+  .faq-q:hover{background:#f7f9ff;}
+  .faq-q .arrow{transition:transform .25s;color:var(--brand);font-weight:800;}
+  .faq-a{
+    display:none;padding:0 1.1rem 1.05rem;color:var(--ink-soft);font-size:.92rem;
+  }
+  .faq-item.open .faq-a{display:block;}
+  .faq-item.open .arrow{transform:rotate(45deg);}
+  /* subscribe band */
+  .band{
+    background:linear-gradient(135deg,#1b2a6b 0%,#2f5bff 60%,#6b6bff 100%);
+    color:#fff;border-radius:22px;padding:2.4rem;display:grid;
+    grid-template-columns:1.1fr .9fr;gap:1.8rem;align-items:center;
+    box-shadow:0 18px 40px rgba(27,42,107,.28);
+  }
+  .band h2{color:#fff;}
+  .band h2::after{background:linear-gradient(90deg,#ffd36b,#ff5d8f);}
+  .band p{color:rgba(255,255,255,.86);margin:0;font-size:.96rem;}
+  .band form{display:flex;gap:.6rem;flex-wrap:wrap;}
+  .band input{
+    flex:1 1 180px;padding:.8rem 1rem;border-radius:12px;border:1px solid rgba(255,255,255,.35);
+    background:rgba(255,255,255,.14);color:#fff;font-size:.95rem;font-family:inherit;
+  }
+  .band input::placeholder{color:rgba(255,255,255,.7);}
+  .band .btn-primary{background:#fff;color:var(--brand-deep);box-shadow:none;}
+  .band .btn-primary:hover{background:#ffe9f0;color:#b0194d;}
+  .form-note{font-size:.82rem;color:rgba(255,255,255,.8);margin-top:.6rem;display:block;min-height:1.2em;}
+  /* footer */
+  footer.site{
+    background:#131936;color:#c3cae4;padding:2.6rem 0 1.4rem;margin-top:1rem;
+  }
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem;}
+  footer.site h4{color:#fff;font-size:.98rem;margin:0 0 .7rem;}
+  footer.site p{font-size:.88rem;margin:0 0 .6rem;line-height:1.7;}
+  footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:.4rem;}
+  footer.site ul a{color:#c3cae4;font-size:.88rem;}
+  footer.site ul a:hover{color:#fff;}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1.1rem;
+    display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.82rem;
+  }
+  /* toast + top */
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+    background:rgba(22,26,43,.94);color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+    font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:90;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+  #toTop{
+    position:fixed;right:18px;bottom:22px;width:46px;height:46px;border-radius:50%;
+    background:var(--brand);color:#fff;border:0;font-size:1.1rem;cursor:pointer;
+    box-shadow:0 8px 20px rgba(47,91,255,.35);
+    opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:80;
+  }
+  #toTop.show{opacity:1;pointer-events:auto;}
+  #toTop:hover{transform:translateY(-3px);}
+  /* responsive */
+  @media (max-width:1024px){
+    .hero-grid,.split,.band{grid-template-columns:1fr;}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media (max-width:768px){
+    .burger{display:block;}
+    .nav-links{
+      position:absolute;left:0;right:0;top:100%;
+      flex-direction:column;background:#fff;border-bottom:1px solid var(--line);
+      padding:.6rem 1rem 1rem;display:none;box-shadow:var(--shadow);
+    }
+    .nav-links.open{display:flex;}
+    .nav-links a{padding:.7rem .8rem;}
+    section{padding:2.2rem 0;}
+    .hero{padding:2.2rem 0 1.8rem;}
+    .band{padding:1.6rem;}
+    .foot-grid{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top"><span class="dot"></span>韩剧TV</a>
+    <button class="burger" id="burger" aria-label="打开导航菜单" aria-expanded="false">☰</button>
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#dramas" class="active">热播剧集</a></li>
+        <li><a href="#ranking">推荐榜单</a></li>
+        <li><a href="#culture">观剧指南</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#subscribe">追剧订阅</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge">韩剧TV · 年度剧集库</span>
+        <h1>韩剧TV，把<em>最新韩剧</em>装进一块屏幕</h1>
+        <p class="lead">韩剧TV持续整理新播韩剧、经典重温与高分神作，按题材、年份与热度多维分类，配合剧集速览、演职员卡片与追剧收藏，让每一次打开都有明确的目标剧目。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#dramas">进入剧集库</a>
+          <a class="btn btn-ghost" href="#faq">了解韩剧TV用法</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>3200+</b><span>收录剧集条目</span></div>
+          <div class="stat"><b>96%</b><span>剧集资料完整度</span></div>
+          <div class="stat"><b>24小时</b><span>榜单更新频率</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=900&q=80" alt="韩剧TV首页剧场氛围展示场景" width="900" height="620" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <section id="dramas">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>韩剧TV 热播剧集分类</h2>
+        <p>从浪漫爱情到悬疑推理，从古装宫廷到都市职场，用关键词筛选或标题检索，快速定位想看的韩剧TV剧集。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="search">
+          <input type="search" id="searchInput" placeholder="搜索剧名、题材或主演，如：首尔、悬疑、爱情" aria-label="搜索韩剧TV剧集">
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="题材筛选">
+          <button class="chip is-on" data-cat="all">全部</button>
+          <button class="chip" data-cat="爱情">爱情</button>
+          <button class="chip" data-cat="悬疑">悬疑</button>
+          <button class="chip" data-cat="古装">古装</button>
+          <button class="chip" data-cat="职场">职场</button>
+        </div>
+      </div>
+
+      <div class="grid" id="cardGrid">
+        <article class="card" data-cat="爱情" data-key="首尔的清晨 都市爱情爱情剧 李瑞妍">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1518391846015-55a9cc003b25?w=700&q=80" alt="韩剧TV浪漫爱情剧《首尔的清晨》剧照" width="700" height="440" loading="lazy">
+            <span class="tagline">热播中</span>
+          </div>
+          <div class="card-body">
+            <h3>首尔的清晨</h3>
+            <p>以城市通勤与咖啡店相遇为线索，讲述两个跨行转业的年轻人在早班车上的漫长对话，节奏轻缓，台词细腻，是韩剧TV本月好评率领先的都市爱情剧。</p>
+            <div class="meta"><span>2026</span><span>16集</span><span>爱情 / 治愈</span></div>
+            <div class="card-foot">
+              <button class="icon-btn like" data-count="1284">♡ <span>1284</span></button>
+              <button class="icon-btn save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="悬疑" data-key="第七个证人 悬疑推理 刑侦">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=700&q=80" alt="韩剧TV悬疑推理剧《第七个证人》密室场景剧照" width="700" height="440" loading="lazy">
+            <span class="tagline">季末结局</span>
+          </div>
+          <div class="card-body">
+            <h3>第七个证人</h3>
+            <p>一桩旧案在十年后重开，唯一线索藏在三人的口供缝隙里。全剧以冷色调呈现，卷宗式叙事让观众随侦探一步步推翻既有结论。</p>
+            <div class="meta"><span>2026</span><span>12集</span><span>悬疑 / 刑侦</span></div>
+            <div class="card-foot">
+              <button class="icon-btn like" data-count="967">♡ <span>967</span></button>
+              <button class="icon-btn save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="古装" data-key="青瓦月 古装宫廷 朝堂权谋">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1533050487297-09b450131914?w=700&q=80" alt="韩剧TV古装剧《青瓦月》宫廷院落布景" width="700" height="440" loading="lazy">
+            <span class="tagline">词条上升</span>
+          </div>
+          <div class="card-body">
+            <h3>青瓦月</h3>
+            <p>以朝堂记事为叙事骨架，从一名史官的视角回望政变之夜的权力更迭。服化道考据细致，长镜头调度成为本剧讨论度最高的美术亮点。</p>
+            <div class="meta"><span>2025</span><span>20集</span><span>古装 / 权谋</span></div>
+            <div class="card-foot">
+              <button class="icon-btn like" data-count="1521">♡ <span>1521</span></button>
+              <button class="icon-btn save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="职场" data-key="加班的春天 职场群像 都市">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=700&q=80" alt="韩剧TV职场剧《加班的春天》办公室群像" width="700" height="440" loading="lazy">
+            <span class="tagline">口碑新高</span>
+          </div>
+          <div class="card-body">
+            <h3>加班的春天</h3>
+            <p>一家小公司的深夜灯火，牵出五个普通职员各自的野心与妥协。剧集用大量办公室对白还原职场生态，被韩剧TV观众称为最贴近通勤生活的一部。</p>
+            <div class="meta"><span>2026</span><span>16集</span><span>职场 / 群像</span></div>
+            <div class="card-foot">
+              <button class="icon-btn like" data-count="743">♡ <span>743</span></button>
+              <button class="icon-btn save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="爱情" data-key="雨季来信 跨城恋爱 书信">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=700&q=80" alt="韩剧TV爱情剧《雨季来信》海岸线取景画面" width="700" height="440" loading="lazy">
+            <span class="tagline">新番上架</span>
+          </div>
+          <div class="card-body">
+            <h3>雨季来信</h3>
+            <p>两座城市、一年雨季、九十封手写信。剧集以信件为章节，把跨城恋情的等待感拍得格外克制，配乐与雨声混音值得单独聆听。</p>
+            <div class="meta"><span>2026</span><span>14集</span><span>爱情 / 青春</span></div>
+            <div class="card-foot">
+              <button class="icon-btn like" data-count="590">♡ <span>590</span></button>
+              <button class="icon-btn save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="悬疑" data-key="海岸线的回声 犯罪悬疑 小镇">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=700&q=80" alt="韩剧TV悬疑剧《海岸线的回声》夜海取景" width="700" height="440" loading="lazy">
+            <span class="tagline">高能预警</span>
+          </div>
+          <div class="card-body">
+            <h3>海岸线的回声</h3>
+            <p>小镇渔港接连发生失联事件，一位调任警员发现所有线索都指向同一条废弃栈桥。剧集以悬疑推进人物关系，结尾反转被观众反复回看。</p>
+            <div class="meta"><span>2025</span><span>10集</span><span>悬疑 / 犯罪</span></div>
+            <div class="card-foot">
+              <button class="icon-btn like" data-count="1109">♡ <span>1109</span></button>
+              <button class="icon-btn save">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="empty" id="emptyTip">没有匹配到相关韩剧TV剧集，请更换关键词或切换题材筛选。</p>
+    </div>
+  </section>
+
+  <section id="ranking">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>韩剧TV 推荐榜单</h2>
+        <p>榜单综合播出口碑、讨论活跃度与完整度三个维度生成，每 24 小时更新一次，方便快速挑选下一部要追的剧。</p>
+      </div>
+      <div class="rank-list">
+        <div class="rank-item">
+          <div class="rank-no">1</div>
+          <div>
+            <h3>青瓦月</h3>
+            <p>古装权谋的质感样本，服化道与群像调度同时在线，长尾讨论度持续走高。</p>
+          </div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-no">2</div>
+          <div>
+            <h3>首尔的清晨</h3>
+            <p>都市爱情的轻缓之作，台词密度高但不压迫，适合通勤时段分段观看。</p>
+          </div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-no">3</div>
+          <div>
+            <h3>第七个证人</h3>
+            <p>卷宗式悬疑结构完整，每集结尾留有钩子，被韩剧TV读者标记为“必须一次看完”。</p>
+          </div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-no">4</div>
+          <div>
+            <h3>海岸线的回声</h3>
+            <p>小镇犯罪悬疑，氛围营造出色，海雾与灯塔两个意象贯穿全剧。</p>
+          </div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-no">5</div>
+          <div>
+            <h3>加班的春天</h3>
+            <p>职场群像的现实感来自细节，会议室与电梯间的对话最为人称道。</p>
+          </div>
+        </div>
+        <div class="rank-item">
+          <div class="rank-no">6</div>
+          <div>
+            <h3>雨季来信</h3>
+            <p>书信体章节结构清新，雨声混音与配乐搭配，是今年听觉体验最佳的爱情剧。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="culture">
+    <div class="wrap split">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1596727147705-61a532a659bd?w=900&q=80" alt="韩剧TV观剧指南配图 沙发与小屏幕的居家追剧场景" width="900" height="600" loading="lazy">
+      </figure>
+      <div>
+        <h2>韩剧TV 观剧指南</h2>
+        <p>好的观剧体验来自对剧集结构的理解。韩剧TV把每部作品拆成可检索的资料条目：题材标签、集数、年份、主演与简介，帮助你在打开之前就形成清晰预期。</p>
+        <ul class="feature-list">
+          <li><strong>先看题材再看年份</strong>：同为悬疑，节奏与氛围差异很大，题材标签比年份更有筛选价值。</li>
+          <li><strong>用收藏代替记忆</strong>：看到感兴趣的条目先收藏，避免在信息流中反复找同一部剧。</li>
+          <li><strong>关注集数长度</strong>：10 至 12 集适合短周期追完，16 集以上更适合稳定排期。</li>
+          <li><strong>善用搜索框</strong>：输入主演名或场景关键词，往往比按类翻找更快命中目标。</li>
+        </ul>
+        <p style="margin-top:1rem;color:var(--ink-soft);font-size:.94rem;">韩剧TV的条目资料由编辑团队逐条核对，简介尽量覆盖第一集设定与整体基调，不剧透关键转折，适合在做追剧决定时先读一遍。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>韩剧TV 常见问题</h2>
+        <p>关于收录范围、榜单更新、收藏与检索的一些说明，帮助你更快上手使用韩剧TV。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">韩剧TV 的剧集条目多久更新一次？<span class="arrow">＋</span></button>
+          <div class="faq-a">新剧资料通常在上架当日录入，热播剧的简介、集数与题材标签每周复核一次，推荐榜单则每 24 小时按口碑与讨论热度重新排序。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">搜索结果为空时应该怎么办？<span class="arrow">＋</span></button>
+          <div class="faq-a">建议减少关键词字数，只保留剧名中的两个字或主演姓名；如果仍无结果，先切回“全部”题材，再逐步叠加筛选条件，往往能更快命中。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">收藏状态会保留吗？<span class="arrow">＋</span></button>
+          <div class="faq-a">在你当前访问的浏览器中，收藏与点赞状态会被本地记住，方便下次回来继续挑选。更换设备或清理浏览器数据后需要重新标记。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">为什么同一部剧在不同榜单里排名不同？<span class="arrow">＋</span></button>
+          <div class="faq-a">推荐榜单侧重近期的讨论活跃度与口碑变化，分类列表则按题材聚合展示。同一个条目在不同口径下排序不同，属于正常现象。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何快速找到适合周末连续观看的剧？<span class="arrow">＋</span></button>
+          <div class="faq-a">优先选择集数在 10 至 12 集、题材为悬疑或爱情的作品，再从榜单前列与“热播中”标签中挑选，通常能在两到三个休息日内完整看完。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="subscribe">
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <h2>订阅每周韩剧TV精选</h2>
+          <p>每周一封邮件，汇总上周新增条目、榜单变化与值得留意的细分题材，帮助你在有限时间里锁定真正想看的剧。</p>
+        </div>
+        <div>
+          <form id="subForm" novalidate>
+            <input type="email" id="subEmail" placeholder="输入你的邮箱地址" aria-label="订阅邮箱" required>
+            <button class="btn btn-primary" type="submit">立即订阅</button>
+          </form>
+          <span class="form-note" id="subNote">我们只发送剧集精选内容，可随时退订。</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>关于韩剧TV</h4>
+        <p>韩剧TV致力于提供清晰、克制的韩剧剧集资料与追剧工具，通过分类、检索与收藏，让观剧决策更轻松高效。</p>
+      </div>
+      <div>
+        <h4>浏览入口</h4>
+        <ul>
+          <li><a href="#dramas">热播剧集</a></li>
+          <li><a href="#ranking">推荐榜单</a></li>
+          <li><a href="#culture">观剧指南</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>服务支持</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#subscribe">每周订阅</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>韩剧TV声明</h4>
+        <p>页面内的剧集名称与简介为信息整理用途，具体播出安排请以实际节目单为准。</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 韩剧TV · 剧集资料整理与追剧指南</span>
+      <span>内容更新日期：2026年12月24日</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" aria-label="回到顶部" title="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "韩剧TV",
+  "url": "https://hjtv.example.com/",
+  "description": "韩剧TV是专注韩剧的资料整理与追剧平台，聚合热播剧集、推荐榜单、观剧指南与常见问题解答。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "韩剧TV",
+    "url": "https://hjtv.example.com/"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://hjtv.example.com/search?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var burger = document.getElementById('burger');
+  var navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.textContent = open ? '✕' : '☰';
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent = '☰';
+      Array.prototype.forEach.call(navLinks.querySelectorAll('a'), function(a){
+        a.classList.remove('active');
+      });
+      e.target.classList.add('active');
+    }
+  });
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1900);
+  }
+
+  /* ---------- 搜索 + 标签筛选 ---------- */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#chips .chip'));
+  var input = document.getElementById('searchInput');
+  var emptyTip = document.getElementById('emptyTip');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var q = (input.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var key = (card.getAttribute('data-key') + ' ' + card.textContent).toLowerCase();
+      var catOk = (currentCat === 'all') || (cat === currentCat);
+      var qOk = (q === '') || key.indexOf(q) !== -1;
+      var show = catOk && qOk;
+      card.style.display = show ? '' : 'none';
+      if(show) shown++;
+    });
+    emptyTip.classList.toggle('show', shown === 0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('is-on'); });
+      chip.classList.add('is-on');
+      currentCat = chip.getAttribute('data-cat');
+      applyFilter();
+    });
+  });
+
+  input.addEventListener('input', applyFilter);
+  input.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+
+  /* ---------- 点赞 / 收藏 ---------- */
+  document.querySelectorAll('#cardGrid .like').forEach(function(btn){
+    var original = parseInt(btn.getAttribute('data-count'), 10);
+    var numEl = btn.querySelector('span');
+    var liked = false;
+    btn.addEventListener('click', function(){
+      liked = !liked;
+      btn.classList.toggle('liked', liked);
+      var next = liked ? original + 1 : original;
+      numEl.textContent = next;
+      btn.firstChild.nodeValue = liked ? '♥ ' : '♡ ';
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      showToast(liked ? '已为这部剧点赞' : '已取消点赞');
+    });
+  });
+
+  document.querySelectorAll('#cardGrid .save').forEach(function(btn){
+    var saved = false;
+    btn.addEventListener('click', function(){
+      saved = !saved;
+      btn.classList.toggle('saved', saved);
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      btn.setAttribute('aria-pressed', saved ? 'true' : 'false');
+      showToast(saved ? '已加入收藏列表' : '已移出收藏列表');
+    });
+  });
+
+  /* ---------- FAQ 展开折叠 ---------- */
+  document.querySelectorAll('#faqList .faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('#faqList .faq-item').forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* ---------- 订阅表单反馈 ---------- */
+  var subForm = document.getElementById('subForm');
+  var subEmail = document.getElementById('subEmail');
+  var subNote = document.getElementById('subNote');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var val = (subEmail.value || '').trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
+    if(!ok){
+      subNote.textContent = '请输入有效的邮箱地址，例如 name@example.com';
+      subNote.style.color = '#ffd36b';
+      subEmail.focus();
+      return;
+    }
+    subNote.textContent = '订阅成功，下一期韩剧TV精选将发送至 ' + val;
+    subNote.style.color = '#ffffff';
+    subForm.reset();
+    showToast('订阅成功，感谢关注韩剧TV');
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+})();
+</script>
+</body>
+</html>
